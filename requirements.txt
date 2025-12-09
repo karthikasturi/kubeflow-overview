@@ -1,11 +1,15 @@
-# Kubeflow Pipelines SDK and dependencies
-kfp==2.0.1
+# Kubeflow Pipelines SDK and dependencies (Latest stable versions)
+# Released: Dec 4, 2024
+kfp==2.15.2
 
 # Required for pipeline compilation
-kfp-pipeline-spec==0.2.2
+# Released: Dec 4, 2024
+kfp-pipeline-spec==2.15.2
 
 # Kubernetes Python client (optional, for advanced operations)
-kubernetes==28.1.0
+# Using v30.1.0 for compatibility (kubernetes<31)
+kubernetes==30.1.0
 
 # Additional utilities
-pyyaml==6.0.1
+# Released: Sep 26, 2024
+pyyaml==6.0.3

@@ -17,15 +17,38 @@ fi
 echo "✅ Python3 found: $(python3 --version)"
 echo ""
 
+# Create virtual environment if it doesn't exist
+VENV_DIR="venv"
+if [ ! -d "$VENV_DIR" ]; then
+    echo "📦 Creating virtual environment..."
+    python3 -m venv $VENV_DIR
+    echo "✅ Virtual environment created at ./$VENV_DIR"
+else
+    echo "✅ Virtual environment already exists"
+fi
+echo ""
+
+# Activate virtual environment
+echo "🔧 Activating virtual environment..."
+source $VENV_DIR/bin/activate
+echo "✅ Virtual environment activated"
+echo ""
+
+# Upgrade pip
+echo "📦 Upgrading pip..."
+pip install --upgrade pip > /dev/null 2>&1
+echo ""
+
 # Check if requirements are installed
 echo "📦 Checking dependencies..."
-if ! python3 -c "import kfp" 2>/dev/null; then
+if ! python -c "import kfp" 2>/dev/null; then
     echo "⚠️  Kubeflow Pipelines SDK not found."
     echo "📥 Installing dependencies from requirements.txt..."
     pip install -r requirements.txt
     echo "✅ Dependencies installed successfully!"
 else
     echo "✅ Kubeflow Pipelines SDK already installed"
+    echo "   Installed version: $(python -c 'import kfp; print(kfp.__version__)')"
 fi
 echo ""
 
@@ -47,9 +70,11 @@ echo ""
 # Run the pipeline
 echo "🚀 Running pipeline script..."
 echo "=========================================="
-python3 simple_pipeline.py
+python simple_pipeline.py
 
 echo ""
 echo "=========================================="
 echo "✅ Script execution completed!"
+echo ""
+echo "💡 To deactivate the virtual environment, run: deactivate"
 echo "=========================================="

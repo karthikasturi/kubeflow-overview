@@ -4,10 +4,20 @@ This guide covers basic installation steps for Kubeflow on local and generic Kub
 
 ## Prerequisites
 
-- **Kubernetes cluster** (v1.25 or later)
+- **Kubernetes cluster** (v1.25 or later, v1.28+ recommended)
 - **kubectl** configured to access your cluster
 - **Python 3.8+** for running pipelines
 - At least 8GB RAM and 4 CPUs available
+
+## Important Notes for Version 2.15.0
+
+**⚠️ Key Changes in Kubeflow Pipelines 2.15.0:**
+
+1. **Default Object Store Changed**: The default deployment now uses **SeaweedFS** instead of MinIO (MinIO is still fully supported)
+2. **Database Migration**: If upgrading from versions prior to 2.15.0, an automated database index migration will run (backup your production databases first!)
+3. **Gorm Backend Upgrade**: Major upgrade to Gorm v2 backend
+
+For fresh installations, these changes are handled automatically. For upgrades, please refer to the [official upgrade guide](https://github.com/kubeflow/pipelines/blob/release-2.15/CHANGELOG.md).
 
 ---
 
@@ -33,7 +43,7 @@ minikube version
 
 ```bash
 # Start with recommended resources for Kubeflow
-minikube start --cpus=4 --memory=8192 --disk-size=40g --kubernetes-version=v1.25.0
+minikube start --cpus=4 --memory=8192 --disk-size=40g --kubernetes-version=v1.28.0
 
 # Verify cluster is running
 kubectl get nodes
@@ -44,8 +54,8 @@ kubectl get nodes
 There are several installation methods. Here's the simplest using manifest files:
 
 ```bash
-# Export Kubeflow version
-export PIPELINE_VERSION=2.0.5
+# Export Kubeflow version (Latest stable release)
+export PIPELINE_VERSION=2.15.0
 
 # Install Kubeflow Pipelines
 kubectl apply -k "github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=$PIPELINE_VERSION"
@@ -91,8 +101,8 @@ kubectl auth can-i create deployments --all-namespaces
 ### Step 2: Install Kubeflow Pipelines
 
 ```bash
-# Set the version
-export PIPELINE_VERSION=2.0.5
+# Set the version (Latest stable release)
+export PIPELINE_VERSION=2.15.0
 
 # Apply cluster-scoped resources
 kubectl apply -k "github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=$PIPELINE_VERSION"
@@ -197,11 +207,23 @@ kubectl port-forward -n kubeflow svc/ml-pipeline 8888:8888
 To create and submit pipelines from your local machine:
 
 ```bash
-# Install the SDK
-pip install kfp==2.0.1
+# Create and activate a virtual environment (recommended)
+python3 -m venv kubeflow-venv
+source kubeflow-venv/bin/activate  # Linux/Mac
+# or
+# kubeflow-venv\Scripts\activate   # Windows
+
+# Upgrade pip
+pip install --upgrade pip
+
+# Install the SDK (Latest stable version)
+pip install kfp==2.15.2
 
 # Verify installation
 python -c "import kfp; print(kfp.__version__)"
+
+# When done, deactivate the virtual environment
+# deactivate
 ```
 
 ---

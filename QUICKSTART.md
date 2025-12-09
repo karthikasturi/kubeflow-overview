@@ -28,18 +28,37 @@ This example demonstrates a simple 3-component pipeline:
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Set Up Virtual Environment
+```bash
+# Create virtual environment
+python3 -m venv venv
+
+# Activate it
+source venv/bin/activate  # Linux/Mac
+# or
+venv\Scripts\activate     # Windows
+
+# Upgrade pip
+pip install --upgrade pip
+```
+
+### 2. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Run the Pipeline
+### 3. Run the Pipeline
 ```bash
-# Using the helper script
+# Using the helper script (handles venv automatically)
 ./run_pipeline.sh
 
-# Or directly with Python
-python3 simple_pipeline.py
+# Or directly with Python (make sure venv is activated)
+python simple_pipeline.py
+```
+
+### 4. Deactivate Virtual Environment (when done)
+```bash
+deactivate
 ```
 
 ### 3. View in Kubeflow UI
@@ -132,7 +151,14 @@ def extended_pipeline():
 
 ### "Module 'kfp' not found"
 ```bash
-pip install kfp==2.0.1
+# Make sure virtual environment is activated
+source venv/bin/activate  # Linux/Mac
+
+# Install/reinstall the package
+pip install kfp==2.15.2
+
+# Verify installation
+python -c "import kfp; print(kfp.__version__)"
 ```
 
 ### Pipeline compilation succeeds but submission fails

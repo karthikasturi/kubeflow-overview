@@ -16,21 +16,67 @@ Kubeflow is an open-source platform for machine learning workflows on Kubernetes
 kubeflow-overview/
 ├── README.md                 # This file - overview and setup instructions
 ├── SETUP.md                  # Detailed installation steps
+├── QUICKSTART.md             # Quick reference guide
 ├── simple_pipeline.py        # Simple end-to-end pipeline example
 ├── requirements.txt          # Python dependencies
-└── run_pipeline.sh          # Helper script to run the pipeline
+├── setup.sh                  # Automated environment setup script
+├── run_pipeline.sh           # Helper script to run the pipeline
+├── .gitignore                # Git ignore rules
+└── venv/                     # Virtual environment (created by setup.sh)
 ```
 
 ## Quick Start
 
-1. **Install Kubeflow** (see [SETUP.md](SETUP.md) for detailed instructions)
-2. **Install Python dependencies**:
+### Option A: Automated Setup (Recommended)
+
+1. **Run the setup script**:
    ```bash
-   pip install -r requirements.txt
+   ./setup.sh
    ```
+   This will automatically:
+   - Create a virtual environment
+   - Install all dependencies
+   - Verify the installation
+
+2. **Activate the virtual environment**:
+   ```bash
+   source venv/bin/activate
+   ```
+
 3. **Run the example pipeline**:
    ```bash
+   ./run_pipeline.sh
+   ```
+
+### Option B: Manual Setup
+
+1. **Install Kubeflow** (see [SETUP.md](SETUP.md) for detailed instructions)
+
+2. **Set up Python virtual environment**:
+   ```bash
+   # Create virtual environment
+   python3 -m venv venv
+   
+   # Activate it
+   source venv/bin/activate  # Linux/Mac
+   # or
+   venv\Scripts\activate     # Windows
+   ```
+
+3. **Install Python dependencies**:
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. **Run the example pipeline**:
+   ```bash
    python simple_pipeline.py
+   ```
+
+5. **Deactivate virtual environment** (when done):
+   ```bash
+   deactivate
    ```
 
 ## What's in the Example?
