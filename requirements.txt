@@ -1,0 +1,11 @@
+# Kubeflow Pipelines SDK and dependencies
+kfp==2.0.1
+
+# Required for pipeline compilation
+kfp-pipeline-spec==0.2.2
+
+# Kubernetes Python client (optional, for advanced operations)
+kubernetes==28.1.0
+
+# Additional utilities
+pyyaml==6.0.1
